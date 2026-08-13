@@ -1,0 +1,46 @@
+Arduino Nano R4 + 4-Pin-5-V-Luefter + IRLZ34N
+================================================
+
+IRLZ34N von vorne betrachtet:
+Beschriftung sichtbar, Beinchen zeigen nach unten.
+
+                  IRLZ34N
+                +---------+
+                |         |
+                +--+--+--++
+                   |  |  |
+                   G  D  S
+                   1  2  3
+                   |  |  |
+Arduino D9 --------+  |  +------------------ GND-Schiene
+                   |  |
+                 10 kOhm
+                   |  |
+GND-Schiene -------+  +--------------------- Luefter Pin 4 (PWM)
+
+
+Versorgung und gemeinsame Masse
+================================
+
+Arduino 5 V -------------------------------- Luefter Pin 2 (+5 V)
+
+Arduino GND -------+------------------------- Luefter Pin 1 (GND)
+                   |
+                   +------------------------- IRLZ34N Source (Pin 3)
+                   |
+                   +--- 10 kOhm ------------- IRLZ34N Gate (Pin 1)
+
+Arduino D9 ---------------------------------- IRLZ34N Gate (Pin 1)
+
+IRLZ34N Drain (Pin 2) ----------------------- Luefter Pin 4 (PWM)
+
+Luefter Pin 3 (Tacho) ----------------------- nicht angeschlossen
+
+
+Hinweise
+========
+
+- Alle GND-Verbindungen liegen auf derselben gemeinsamen GND-Schiene.
+- Die Metalllasche des IRLZ34N ist ebenfalls mit Drain (Pin 2) verbunden.
+- Die 1N4007-Diode wird fuer den PWM-Steuereingang nicht benoetigt.
+- D9 versorgt nicht den Motor, sondern steuert nur den PWM-Eingang.
