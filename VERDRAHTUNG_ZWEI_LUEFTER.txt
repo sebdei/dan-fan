@@ -1,0 +1,61 @@
+Arduino Nano R4 + zwei 4-Pin-5-V-Luefter + IRLZ34N
+====================================================
+
+Beide Luefter erhalten dasselbe PWM-Signal und laufen daher mit
+demselben eingestellten Prozentwert.
+
+
+PWM-Ansteuerung
+===============
+
+Arduino D9 --------------------+---- IRLZ34N Gate (Pin 1)
+                               |
+                             10 kOhm
+                               |
+GND-Schiene -------------------+
+
+IRLZ34N Drain (Pin 2) ---------+---- Luefter 1, Pin 4 (PWM)
+                               |
+                               +---- Luefter 2, Pin 4 (PWM)
+
+IRLZ34N Source (Pin 3) ------------- GND-Schiene
+
+
+Versorgung
+==========
+
+5-V-Schiene -------------------+---- Luefter 1, Pin 2 (+5 V)
+                               |
+                               +---- Luefter 2, Pin 2 (+5 V)
+
+GND-Schiene -------------------+---- Arduino GND
+                               |
+                               +---- Luefter 1, Pin 1 (GND)
+                               |
+                               +---- Luefter 2, Pin 1 (GND)
+                               |
+                               +---- IRLZ34N Source (Pin 3)
+                               |
+                               +---- 10-kOhm-Widerstand zum Gate
+
+
+Tachosignale
+============
+
+Luefter 1, Pin 3 (Tacho) ----------- nicht angeschlossen
+Luefter 2, Pin 3 (Tacho) ----------- nicht angeschlossen
+
+Die beiden Tachosignale duerfen nicht miteinander verbunden werden.
+
+
+Hinweise
+========
+
+- Beide Luefter muessen 4-Pin-5-V-Luefter sein.
+- Beide Luefter werden immer gemeinsam geregelt.
+- Der IRLZ34N schaltet nur die PWM-Steuereingaenge, nicht den Motorstrom.
+- Die Stromaufnahme beider Luefter zusammen darf die 5-V-Versorgung
+  des Arduino beziehungsweise des USB-Anschlusses nicht ueberlasten.
+- Bei hoeherem Gesamtstrom ein separates, stabilisiertes 5-V-Netzteil
+  verwenden und dessen GND mit Arduino-GND verbinden.
+- Die 1N4007-Diode wird nicht benoetigt.
